@@ -54,6 +54,34 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
+## Code Quality & Formatting
+
+This project uses ESLint and Prettier for code quality and formatting.
+
+### Available Scripts
+
+- `npm run lint` - Run ESLint to check for code issues
+- `npm run lint:fix` - Run ESLint and automatically fix issues where possible
+- `npm run format` - Format all code files with Prettier
+- `npm run format:check` - Check if all files are properly formatted
+- `npm run check-all` - Run both linting and format checking
+- `npm run pre-commit` - Run pre-commit checks (linting + formatting)
+
+### Pre-commit Setup
+
+To set up automatic pre-commit checks, you can:
+
+1. **Use the provided script**: Run `npm run pre-commit` before committing
+2. **Set up Git hooks**: Install pre-commit framework and use the `.pre-commit-config.yaml` file
+3. **Manual integration**: Add the pre-commit script to your Git hooks
+
+### Configuration Files
+
+- `.eslintrc.js` - ESLint configuration with Angular-specific rules
+- `.prettierrc` - Prettier formatting rules
+- `.pre-commit-config.yaml` - Pre-commit framework configuration
+- `scripts/pre-commit.sh` - Manual pre-commit script
+
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

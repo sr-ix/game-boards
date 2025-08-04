@@ -1,0 +1,22 @@
+repos:
+  - repo: local
+    hooks:
+      - id: eslint
+        name: ESLint
+        entry: npm run lint
+        language: system
+        types: [typescript, javascript]
+        pass_filenames: false
+
+      - id: prettier
+        name: Prettier
+        entry: npm run format
+        language: system
+        types: [typescript, javascript, html, css, json]
+        pass_filenames: false
+
+      - id: check-all
+        name: Check All
+        entry: npm run check-all
+        language: system
+        pass_filenames: false 
