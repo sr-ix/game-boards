@@ -48,74 +48,33 @@
 
     <!-- Navigation -->
     <div class="flex justify-between items-center mb-6">
-      <button
-        (click)="previousQuestion()"
-        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 shadow-lg"
-      >
-        ← Previous
-      </button>
-      <button
-        (click)="nextQuestion()"
-        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200 shadow-lg"
-      >
-        Next →
-      </button>
+      <app-confirm-button
+        [config]="previousButtonConfig"
+        (confirmed)="previousQuestion()"
+      />
+      <app-confirm-button
+        [config]="nextButtonConfig"
+        (confirmed)="nextQuestion()"
+      />
     </div>
 
     <!-- Game Board -->
     <div class="grid grid-cols-2 gap-4 mb-6">
       @for (answer of answers(); track $index; let i = $index) {
-        <div
-          class="relative h-24 cursor-pointer hover:scale-105 focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-opacity-50 border-3 border-transparent hover:border-yellow-400 hover:shadow-2xl"
-          (click)="revealAnswer(i)"
-          (keydown.enter)="revealAnswer(i)"
-          (keydown.space)="revealAnswer(i)"
-          tabindex="0"
-          role="button"
-          [attr.aria-label]="'Reveal answer ' + (i + 1)"
-        >
-          <!-- Hidden State -->
-          @if (!answer.revealed) {
-            <div
-              class="absolute inset-0 bg-yellow-500 rounded-lg shadow-lg flex items-center justify-center"
-            >
-              <div class="text-center">
-                <div class="text-3xl font-bold text-blue-900">#{{ i + 1 }}</div>
-                <div class="text-sm text-blue-800 font-semibold">
-                  CLICK TO REVEAL
-                </div>
-              </div>
-            </div>
-          }
-
-          <!-- Revealed State -->
-          @if (answer.revealed) {
-            <div
-              class="absolute inset-0 bg-green-500 rounded-lg shadow-lg flex items-center justify-center p-4"
-            >
-              <div class="text-center">
-                <div class="text-lg font-bold text-white mb-1">
-                  {{ answer.text }}
-                </div>
-                <div class="text-2xl font-bold text-yellow-300">
-                  {{ answer.points }}
-                </div>
-              </div>
-            </div>
-          }
-        </div>
+        <app-answer
+          [answer]="answer"
+          [index]="i"
+          [onReveal]="revealAnswer.bind(this)"
+        />
       }
     </div>
 
     <!-- Controls -->
     <div class="text-center">
-      <button
-        (click)="resetBoard()"
-        [disabled]="revealedPoints === 0"
-        class="font-bold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed bg-red-600 hover:bg-red-700 disabled:bg-gray-500 disabled:hover:bg-gray-500 text-white"
-      >
-        Reset Board
-      </button>
+      <app-confirm-button
+        [config]="resetButtonConfig"
+        (confirmed)="resetBoard()"
+      />
     </div>
   }
 </div>

@@ -1,15 +1,12 @@
 import { Component, signal, OnInit, inject } from '@angular/core';
 import { QuestionDataService } from '../services/question-data';
-
-interface Answer {
-  text: string;
-  points: number;
-  revealed: boolean;
-}
+import { AnswerComponent, Answer } from '../answer/answer.js';
+import { ConfirmButtonComponent, ConfirmButtonConfig } from '../confirm-button/confirm-button.js';
 
 @Component({
   selector: 'app-board',
   standalone: true,
+  imports: [AnswerComponent, ConfirmButtonComponent],
   templateUrl: './board.html',
 })
 export class BoardComponent implements OnInit {
@@ -65,31 +62,19 @@ export class BoardComponent implements OnInit {
   }
 
   nextQuestion(): void {
-    if (
-      confirm(
-        'Are you sure you want to go to the next question? Any revealed answers will be lost.',
-      )
-    ) {
-      const nextIndex =
-        (this.currentQuestionIndex() + 1) %
-        this.questionDataService.getTotalQuestions();
-      this.loadQuestion(nextIndex);
-    }
+    const nextIndex =
+      (this.currentQuestionIndex() + 1) %
+      this.questionDataService.getTotalQuestions();
+    this.loadQuestion(nextIndex);
   }
 
   previousQuestion(): void {
-    if (
-      confirm(
-        'Are you sure you want to go to the previous question? Any revealed answers will be lost.',
-      )
-    ) {
-      const prevIndex = this.currentQuestionIndex() - 1;
-      const newIndex =
-        prevIndex < 0
-          ? this.questionDataService.getTotalQuestions() - 1
-          : prevIndex;
-      this.loadQuestion(newIndex);
-    }
+    const prevIndex = this.currentQuestionIndex() - 1;
+    const newIndex =
+      prevIndex < 0
+        ? this.questionDataService.getTotalQuestions() - 1
+        : prevIndex;
+    this.loadQuestion(newIndex);
   }
 
   revealAnswer(index: number): void {
@@ -102,12 +87,8 @@ export class BoardComponent implements OnInit {
 
   resetBoard(): void {
     const currentAnswers = this.answers();
-    const revealedCount = currentAnswers.filter((answer) => answer.revealed).length;
-    
-    if (revealedCount === 0 || confirm('Are you sure you want to reset the board? All revealed answers will be hidden.')) {
-      currentAnswers.forEach((answer) => (answer.revealed = false));
-      this.answers.set([...currentAnswers]);
-    }
+    currentAnswers.forEach((answer) => (answer.revealed = false));
+    this.answers.set([...currentAnswers]);
   }
 
   get totalPoints(): number {
@@ -126,5 +107,30 @@ export class BoardComponent implements OnInit {
 
   get totalQuestions(): number {
     return this.questionDataService.getTotalQuestions();
+  }
+
+  get previousButtonConfig(): ConfirmButtonConfig {
+    return {
+      text: '← Previous',
+      confirmText: 'Are you sure you want to go to the previous question? Any revealed answers will be lost.',
+      color: 'blue'
+    };
+  }
+
+  get nextButtonConfig(): ConfirmButtonConfig {
+    return {
+      text: 'Next →',
+      confirmText: 'Are you sure you want to go to the next question? Any revealed answers will be lost.',
+      color: 'blue'
+    };
+  }
+
+  get resetButtonConfig(): ConfirmButtonConfig {
+    return {
+      text: 'Reset Board',
+      confirmText: 'Are you sure you want to reset the board? All revealed answers will be hidden.',
+      color: 'red',
+      disabledConditions: [() => this.revealedPoints === 0]
+    };
   }
 }
